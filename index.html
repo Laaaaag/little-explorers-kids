@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="عالم الصغار" />
+  <meta name="theme-color" content="#FFFDF7" />
+  <title>عالم الصغار — Little Explorers</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button class="pill-control hidden" id="backHomeBtn" aria-label="Home">
+        <span class="ctrl-icon">🏠</span>
+        <span id="backHomeLabel">الرئيسية</span>
+      </button>
+
+      <div class="star-jar" id="starJar" aria-live="polite">
+        <span class="star-icon">⭐</span>
+        <span id="starCount">0</span>
+      </div>
+
+      <div class="top-right-controls">
+        <button class="pill-control" id="soundToggleBtn" aria-label="Toggle sound">🔊</button>
+        <button class="pill-control lang-btn" id="langToggleBtn">EN</button>
+      </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="stage" id="stage">
+      <!-- HOME MENU (4 Big Categories) -->
+      <section class="screen active" id="screen-home">
+        <div class="hero-banner">
+          <h1 id="homeTitle">مرحباً يا بطل! 🌟</h1>
+          <p id="homeSubtitle">اختر لعبة لنبدأ المرح والتعلم</p>
+        </div>
+
+        <div class="category-grid">
+          <button class="cat-card cat-animals" data-mode="animals" id="btnModeAnimals">
+            <span class="cat-emoji">🦁</span>
+            <span class="cat-title" data-ar="الحيوانات" data-en="Animals">الحيوانات</span>
+            <span class="cat-sub" data-ar="اسمع وتعلم" data-en="Tap &amp; Hear">اسمع وتعلم</span>
+          </button>
+
+          <button class="cat-card cat-colors" data-mode="colors" id="btnModeColors">
+            <span class="cat-emoji">🎨</span>
+            <span class="cat-title" data-ar="الألوان" data-en="Colors">الألوان</span>
+            <span class="cat-sub" data-ar="ألوان مرحة" data-en="Bright Colors">ألوان مرحة</span>
+          </button>
+
+          <button class="cat-card cat-numbers" data-mode="numbers" id="btnModeNumbers">
+            <span class="cat-emoji">🔢</span>
+            <span class="cat-title" data-ar="الأرقام" data-en="Numbers">الأرقام</span>
+            <span class="cat-sub" data-ar="عدّ معنا ١-١٠" data-en="Count 1 to 10">عدّ معنا ١-١٠</span>
+          </button>
+
+          <button class="cat-card cat-letters" data-mode="letters" id="btnModeLetters">
+            <span class="cat-emoji">🔤</span>
+            <span class="cat-title" data-ar="الحروف" data-en="Letters">الحروف</span>
+            <span class="cat-sub" data-ar="حروف وكلمات" data-en="ABCs &amp; Words">حروف وكلمات</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PLAY SCREEN -->
+      <section class="screen" id="screen-play">
+        <div class="play-header">
+          <h2 id="playTitle">الحيوانات</h2>
+          <button class="quiz-toggle-btn" id="quizToggleBtn">🎯 <span id="quizBtnLabel">تحدي النجوم</span></button>
+        </div>
+
+        <!-- Optional Mini-Quiz Banner -->
+        <div class="quiz-banner hidden" id="quizBanner">
+          <p id="quizPrompt">أين الأسد؟</p>
+          <button class="repeat-voice-btn" id="repeatQuizBtn" aria-label="Repeat">🔊</button>
+        </div>
+
+        <!-- Big Cards Grid -->
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+    </main>
+
+    <!-- Celebration Overlay -->
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

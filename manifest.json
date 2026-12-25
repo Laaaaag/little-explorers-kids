@@ -1,0 +1,18 @@
+{
+  "name": "عالم الصغار — Little Explorers",
+  "short_name": "عالم الصغار",
+  "description": "لعبة تعليمية للأطفال (3-5 سنوات): حيوانات، ألوان، أرقام، وحروف بالعربية والإنجليزية.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF7",
+  "theme_color": "#FF8A47",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
